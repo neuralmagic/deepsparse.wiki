@@ -20,7 +20,13 @@ from deepsparse.evaluation import evaluate
 
 results = evaluate(target="hf:neuralmagic/mpt-7b-gsm8k-pruned60-quant-ds",
                    datasets=["gsm8k", "hellaswag"],
-                   integration="llm-evaluation-harness")
+                   integration="llm-evaluation-harness",
+                   limit=2)
+print(results.formatted)
+```
+
+```bash
+[Evaluation(task='llm_evaluation_harness', dataset=Dataset(type=None, name='gsm8k', config={'model': None, 'model_args': '', 'num_fewshot': 0, 'batch_size': 1, 'batch_sizes': [], 'device': None, 'no_cache': False, 'limit': 2.0, 'bootstrap_iters': 100000, 'description_dict': {}}, split=None), metrics=[Metric(name='acc', value=0.5), Metric(name='acc_stderr', value=0.5)], samples=None), Evaluation(task='llm_evaluation_harness', dataset=Dataset(type=None, name='hellaswag', config={'model': None, 'model_args': '', 'num_fewshot': 0, 'batch_size': 1, 'batch_sizes': [], 'device': None, 'no_cache': False, 'limit': 2.0, 'bootstrap_iters': 100000, 'description_dict': {}}, split=None), metrics=[Metric(name='acc', value=0.0), Metric(name='acc_stderr', value=0.0), Metric(name='acc_norm', value=0.5), Metric(name='acc_norm_stderr', value=0.5)], samples=None)]
 ```
 
 
